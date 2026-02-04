@@ -1,0 +1,199 @@
+/* Create Food Page - Mobile First */
+
+.cf-container {
+  max-width: 520px;
+  margin: 1rem auto;
+  padding: var(--spacing-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-family: var(--font-family);
+}
+
+.cf-heading {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cf-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cf-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.cf-input,
+.cf-textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cf-input:focus,
+.cf-textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.cf-textarea { min-height: 120px; resize: vertical; }
+
+/* File input custom UI */
+.cf-file {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.cf-file-input {
+  display: none;
+}
+
+.cf-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.cf-file-remove {
+  background: var(--error-color);
+  color: #ffffff;
+}
+
+.cf-file-name {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+/* SVG icon helpers */
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  fill: currentColor;
+}
+
+/* Video placeholder SVG */
+.cf-video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.cf-placeholder-svg {
+  width: 56px;
+  height: 56px;
+  opacity: 0.9;
+  fill: currentColor;
+}
+
+/* Play icon overlay on preview */
+.cf-play-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  opacity: 0.96;
+  pointer-events: none;
+  fill: rgba(255,255,255,0.9);
+}
+
+
+/* Video preview mimicking reels (vertical) */
+.cf-video-preview {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.cf-video-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-preview-overlay {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.cf-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cf-submit {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.cf-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Larger screens: split preview and form side-by-side */
+@media (min-width: 760px) {
+  .cf-container { max-width: 960px; }
+  .cf-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+  .cf-video-preview { aspect-ratio: 9 / 14; }
+}
